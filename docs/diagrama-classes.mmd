@@ -1,0 +1,66 @@
+classDiagram
+    direction LR
+
+    class Usuario {
+        +number id
+        +string nome
+        +string email
+        +string perfil
+        +boolean ativo
+    }
+
+    class Categoria {
+        +number id
+        +string nome
+        +boolean ativa
+    }
+
+    class Ocorrencia {
+        +number id
+        +string titulo
+        +number usuarioId
+        +number categoriaId
+        +string descricao
+        +string rua
+        +string numero
+        +string bairro
+        +string cidade
+        +string referencia
+        +Nivel urgencia
+        +Nivel prioridade
+        +Status status
+        +number confirmacoes
+        +string foto?
+    }
+
+    class Atendimento {
+        +number id
+        +number ocorrenciaId
+        +number usuarioId
+        +Status statusAnterior
+        +Status statusNovo
+        +Date data
+    }
+
+    class Status {
+        <<enumeration>>
+        Nova
+        Em análise
+        Em andamento
+        Resolvida
+    }
+
+    class Nivel {
+        <<enumeration>>
+        Baixa
+        Média
+        Alta
+    }
+
+    Usuario --> Ocorrencia : usuarioId
+    Usuario --> Atendimento : usuarioId
+    Categoria --> Ocorrencia : categoriaId
+    Ocorrencia --> Atendimento : ocorrenciaId
+    Ocorrencia ..> Status
+    Ocorrencia ..> Nivel
+    Atendimento ..> Status
